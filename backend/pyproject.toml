@@ -6,14 +6,14 @@ requires-python = ">=3.14"
 
 dependencies = [
     # Web framework
-    "fastapi==0.162.2",
-    "uvicorn[standard]==0.54.0",
+    "fastapi==0.168.0",
+    "uvicorn[standard]==0.56.0",
     # Persistence
-    "sqlalchemy==2.1.8",
+    "sqlalchemy==2.1.10",
     "alembic==1.20.1",
     # Validation / settings
-    "pydantic==2.14.3",
-    "pydantic-settings==2.16.2",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
     "python-dotenv==1.2.4",
     # Logging
     "structlog==26.1.0",
@@ -23,7 +23,7 @@ dependencies = [
     # Pillow ≥11.3 wheels (bundled libavif), so no system libs.
     "pillow==13.0.0",
     # Providers / trackers — HTTP client for MangaDex / AniList / ….
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     # Secrets encryption at rest (provider/tracker tokens).
     "cryptography>=49.0.0",
     # File uploads (local import).
@@ -38,7 +38,7 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.4",
+    "ruff==0.17.7",
     "basedpyright==1.40.2",
 ]
 

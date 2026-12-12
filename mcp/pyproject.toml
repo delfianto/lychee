@@ -6,20 +6,20 @@ requires-python = ">=3.14"
 
 dependencies = [
     # MCP server framework.
-    "fastmcp==4.1.3",
+    "fastmcp==4.2.9",
     # HTTP client — this server is a client of the backend's REST API, not a
     # direct consumer of its ORM/service layer (see notes/plan.md PART J).
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     # Config (LYCHEE_API_URL, .env support).
-    "pydantic==2.14.3",
-    "pydantic-settings==2.16.2",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
     "pytest-asyncio==1.4.1.post1",
-    "ruff==0.17.4",
+    "ruff==0.17.7",
     "basedpyright==1.40.2",
     "pytest-cov==7.1.0",
 ]
