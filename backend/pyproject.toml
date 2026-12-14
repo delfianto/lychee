@@ -7,7 +7,7 @@ requires-python = ">=3.14"
 dependencies = [
     # Web framework
     "fastapi==0.168.0",
-    "uvicorn[standard]==0.56.0",
+    "uvicorn[standard]==0.57.0",
     # Persistence
     "sqlalchemy==2.1.10",
     "alembic==1.20.1",
@@ -25,17 +25,18 @@ dependencies = [
     # Providers / trackers — HTTP client for MangaDex / AniList / ….
     "httpx==0.29.0",
     # Secrets encryption at rest (provider/tracker tokens).
-    "cryptography>=49.0.0",
+    "cryptography>=51.0.1",
     # File uploads (local import).
-    "python-multipart>=0.0.32",
+    "python-multipart>=0.0.34",
     # Fast content-hash fingerprints for scan reconcile / restore.
-    "xxhash>=3.8.1",
-    "pyyaml>=6.0.3",
-    "pyturso==0.8.3",
+    "xxhash>=4.1.0",
+    "pyyaml>=6.0.4",
+    "pyturso==0.8.4",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "httpx2==2.18.1",  # Starlette TestClient
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.7",
@@ -82,7 +83,7 @@ pythonPlatform = "Linux"
 
 [dependency-groups]
 dev = [
-    "types-pyyaml>=6.0.12.20260724",
+    "types-pyyaml>=6.0.12.20261206",
 ]
 
 [tool.coverage.run]

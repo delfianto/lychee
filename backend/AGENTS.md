@@ -6,7 +6,7 @@ FastAPI service for lychee, a self-hosted manga/comic/ebook media server. See th
 
 ## Stack
 
-- **Runtime:** Python 3.14, managed by [`uv`](https://docs.astral.sh/uv/) (`backend/.venv`).
+- **Runtime:** Python 3.15 (minimum 3.14), managed by [`uv`](https://docs.astral.sh/uv/) (`backend/.venv`).
 - **Framework:** FastAPI (async), served by `uvicorn`.
 - **Persistence:** SQLAlchemy 2.1 (sync ORM) + Alembic migrations, SQLite (WAL mode), or opt-in local Turso (MVCC).
 - **Validation:** Pydantic v2 / pydantic-settings.

@@ -67,7 +67,7 @@ page reload.
 
 ## Run locally
 
-Prerequisites: Python **3.14**, Node **24 LTS**, Bun **1.4.4**,
+Prerequisites: Python **3.14+**, Node **26**, Bun **1.4.5**,
 [`uv`](https://docs.astral.sh/uv/), and [`just`](https://github.com/casey/just).
 
 Install the backend and frontend dependencies:
@@ -114,8 +114,8 @@ before switching an existing installation. SQLite remains the default; see the
 
 | Surface  | Stack                                                                   |
 | -------- | ----------------------------------------------------------------------- |
-| Backend  | Python 3.14, FastAPI, SQLAlchemy 2.1, Alembic, SQLite                   |
-| Frontend | Vue 3, TypeScript native bridge, Vite+, Tailwind CSS v4, DaisyUI 5, Bun |
+| Backend  | Python 3.15, FastAPI, SQLAlchemy 2.1, Alembic, SQLite                   |
+| Frontend | Vue 3, TypeScript 6 and vue-tsc, Vite+, Tailwind CSS v4, DaisyUI 5, Bun |
 | MCP      | Python 3.14, FastMCP, HTTP client over the backend API                  |
 
 Run `just check` for formatting, lint, types, tests, and coverage gates across all

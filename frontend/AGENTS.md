@@ -12,7 +12,7 @@ Vue 3 SPA for lychee, a self-hosted manga/comic/ebook media server. See the
 - **Language:** TypeScript, `strict: true`, `noUnusedLocals`/`noUnusedParameters`
   on (see `tsconfig.json`) — unused symbols are a build error, not a lint warning.
 - **Build/dev:** Vite+ 1.10 (Vite 8.4 / Rolldown), with **Bun 1.4.5** as package
-  manager/runner (`bun install`, `bun run <script>`, `bunx`). Node 24 LTS runs
+  manager/runner (`bun install`, `bun run <script>`, `bunx`). Node 26 runs
   the tooling; Vite+ requires `^22.18.0 || ^24.11.0 || >=26.0.0`. A global
   `vp` installation is optional: package scripts use the installed local CLI.
 - **Styling:** Tailwind CSS v4 (CSS-first config, no `tailwind.config.js` — see
@@ -25,12 +25,8 @@ Vue 3 SPA for lychee, a self-hosted manga/comic/ebook media server. See the
 - **Lint/format:** Oxlint and Oxfmt through Vite+ (`bun run lint`, `bun run
   fmt`). `bun run check` checks formatting, lints, then runs `vue-tsc`. Generated
   API types and the MSW worker are excluded from formatting.
-- **Native TypeScript:** `typescript` is an exact alias to
-  `typescript-native-bridge@6.0.3-bridge.19.tsgo.7.0.2`, matching Bannered Mare.
-  It preserves the TypeScript 6.0.3 compiler API for Vue tooling while running
-  TypeScript 7.0.2's native checker. `vue-tsc` must print `TNB ACTIVE`. Keep the
-  alias pinned and retain `vue-tsc`: stock TypeScript 7 cannot check Vue SFCs.
-  The bridge supports glibc Linux, macOS, and Windows; Alpine/musl is unsupported.
+- **TypeScript** uses the stable 6.x compiler API required by `vue-tsc`. Check
+  both Vue templates and scripts before moving to a new compiler major.
   Vite+'s standalone type-check is disabled because it cannot resolve SFC props;
   type-aware lint stays enabled. Do not add a blanket `*.vue` module shim.
 - **No path aliases** — imports are relative (`../types`, `./client`), not `@/…`.
@@ -157,7 +153,7 @@ bun run dev --port 5173     # dev server (proxies /api → :8000)
 bun run dev:mock            # dev server against MSW-mocked data — no backend needed
 bun run fmt                 # format frontend sources/config/docs
 bun run check               # format-check + lint + Vue type-check
-bun run typecheck           # vue-tsc --noEmit (native bridge)
+bun run typecheck           # vue-tsc --noEmit
 bun run test                # vp test run (quick iteration)
 bun run test:coverage       # whole-app coverage + enforced floors
 bun run build               # vue-tsc --noEmit && vp build (typecheck is part of build)
