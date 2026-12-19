@@ -6,16 +6,16 @@
   "scripts": {
     "dev": "vp dev --host",
     "dev:mock": "VITE_USE_MOCKS=true vp dev --host",
-    "build": "vue-tsc --noEmit && vp build",
+    "build": "bun run typecheck && vp build",
     "preview": "vp preview --host",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "tsc --runExternalCode --noEmit",
     "test": "vp test run",
     "test:coverage": "vp test run --coverage",
-    "api:gen": "openapi-typescript ../backend/openapi.json -o ./src/api/schema.d.ts",
+    "api:gen": "bun install --cwd tools/openapi --frozen-lockfile && node tools/openapi/node_modules/openapi-typescript/bin/cli.js ../backend/openapi.json -o ./src/api/schema.d.ts",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
-    "lint": "vp lint",
-    "check": "vp check && bun run typecheck",
+    "lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp lint",
+    "check": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check && bun run typecheck",
     "descriptions:audit": "bun scripts/audit-descriptions.ts"
   },
   "dependencies": {
@@ -33,19 +33,18 @@
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-v8": "5.1.2",
+    "@vue/content-mapper": "4.0.0-alpha.14",
     "@vue/test-utils": "^2.6.0",
     "daisyui": "^5.8.3",
     "happy-dom": "^21.0.4",
     "msw": "^3.0.10",
-    "openapi-typescript": "^7.13.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "6.0.3",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-    "vite-plus": "1.10.0",
-    "vue-tsc": "^3.4.1"
+    "typescript": "7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"

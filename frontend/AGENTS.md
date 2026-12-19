@@ -11,7 +11,7 @@ Vue 3 SPA for lychee, a self-hosted manga/comic/ebook media server. See the
   `defineProps<{...}>()` + `withDefaults`).
 - **Language:** TypeScript, `strict: true`, `noUnusedLocals`/`noUnusedParameters`
   on (see `tsconfig.json`) — unused symbols are a build error, not a lint warning.
-- **Build/dev:** Vite+ 1.10 (Vite 8.4 / Rolldown), with **Bun 1.4.5** as package
+- **Build/dev:** Vite+ 1.11 (Vite 8.4 / Rolldown), with **Bun 1.4.5** as package
   manager/runner (`bun install`, `bun run <script>`, `bunx`). Node 26 runs
   the tooling; Vite+ requires `^22.18.0 || ^24.11.0 || >=26.0.0`. A global
   `vp` installation is optional: package scripts use the installed local CLI.
@@ -23,10 +23,11 @@ Vue 3 SPA for lychee, a self-hosted manga/comic/ebook media server. See the
 - **API client:** `openapi-fetch`, typed from a generated OpenAPI schema.
 - **Testing:** Vitest + `@vue/test-utils`, `happy-dom` environment.
 - **Lint/format:** Oxlint and Oxfmt through Vite+ (`bun run lint`, `bun run
-  fmt`). `bun run check` checks formatting, lints, then runs `vue-tsc`. Generated
+  fmt`). `bun run check` checks formatting, lints, then runs the native Vue type-check. Generated
   API types and the MSW worker are excluded from formatting.
-- **TypeScript** uses the stable 6.x compiler API required by `vue-tsc`. Check
-  both Vue templates and scripts before moving to a new compiler major.
+- **TypeScript** uses native TypeScript 7.1.2 with the Vue content mapper (alpha.14). Check
+  both Vue templates and scripts. OpenAPI code generation keeps its own pinned
+  TypeScript 5.9 toolchain under `tools/openapi/` for the legacy compiler API.
   Vite+'s standalone type-check is disabled because it cannot resolve SFC props;
   type-aware lint stays enabled. Do not add a blanket `*.vue` module shim.
 - **No path aliases** — imports are relative (`../types`, `./client`), not `@/…`.
@@ -64,7 +65,7 @@ just api-gen
 ```
 
 Do this in the same change as the API-affecting edit — `bun run build` runs
-`vue-tsc --noEmit` first and will fail on drift between the client and the
+`tsc --runExternalCode --noEmit` first and will fail on drift between the client and the
 schema.
 
 Three layers, don't collapse them:
@@ -153,18 +154,16 @@ bun run dev --port 5173     # dev server (proxies /api → :8000)
 bun run dev:mock            # dev server against MSW-mocked data — no backend needed
 bun run fmt                 # format frontend sources/config/docs
 bun run check               # format-check + lint + Vue type-check
-bun run typecheck           # vue-tsc --noEmit
+bun run typecheck           # tsc --runExternalCode --noEmit
 bun run test                # vp test run (quick iteration)
 bun run test:coverage       # whole-app coverage + enforced floors
-bun run build               # vue-tsc --noEmit && vp build (typecheck is part of build)
+bun run build               # tsc --runExternalCode --noEmit && vp build (typecheck is part of build)
 bun run preview             # serve the production build
 bun run api:gen             # regenerate src/api/schema.d.ts from ../backend/openapi.json
 ```
 
 **Full CI gate** (`just fe-check`): `bun run check && bun run test:coverage && bun
-run build`. Run this before considering
-frontend work done. A `Stop` hook already blocks on outstanding `vue-tsc`
-errors, but tests are not hooked, so run them explicitly. For UI-visible
+run build`. Run the full gate before considering frontend work done. For UI-visible
 changes, also start `bun run dev` and check the change in a browser — type
 checks and unit tests don't verify visual/interaction correctness.
 
