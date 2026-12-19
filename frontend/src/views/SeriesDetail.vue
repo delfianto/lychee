@@ -542,7 +542,6 @@ const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
             :related="related"
             :art-covers="artCovers"
             :series-id="series.id"
-            :series-kind="series.kind"
             :matched="isMatched"
             :synced="chaptersSynced"
             :availability="availability ?? undefined"
@@ -564,7 +563,6 @@ const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
       <MatchSeriesModal
         v-if="matchOpen && series"
         :series-id="series.id"
-        :series-kind="series.kind"
         :initial-query="series.title"
         @close="matchOpen = false"
         @matched="onMatched"
