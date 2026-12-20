@@ -11,7 +11,7 @@ Vue 3 SPA for lychee, a self-hosted manga/comic/ebook media server. See the
   `defineProps<{...}>()` + `withDefaults`).
 - **Language:** TypeScript, `strict: true`, `noUnusedLocals`/`noUnusedParameters`
   on (see `tsconfig.json`) — unused symbols are a build error, not a lint warning.
-- **Build/dev:** Vite+ 1.11 (Vite 8.4 / Rolldown), with **Bun 1.4.5** as package
+- **Build/dev:** Vite+ 1.11 (Vite 8.4 / Rolldown), with **Bun 1.5.0** as package
   manager/runner (`bun install`, `bun run <script>`, `bunx`). Node 26 runs
   the tooling; Vite+ requires `^22.18.0 || ^24.11.0 || >=26.0.0`. A global
   `vp` installation is optional: package scripts use the installed local CLI.
