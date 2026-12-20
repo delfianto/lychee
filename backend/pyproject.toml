@@ -6,8 +6,8 @@ requires-python = ">=3.14"
 
 dependencies = [
     # Web framework
-    "fastapi==0.168.0",
-    "uvicorn[standard]==0.57.0",
+    "fastapi==0.168.3",
+    "uvicorn[standard]==0.58.0",
     # Persistence
     "sqlalchemy==2.1.10",
     "alembic==1.20.1",
@@ -27,10 +27,10 @@ dependencies = [
     # Secrets encryption at rest (provider/tracker tokens).
     "cryptography>=51.0.1",
     # File uploads (local import).
-    "python-multipart>=0.0.34",
+    "python-multipart>=0.0.37",
     # Fast content-hash fingerprints for scan reconcile / restore.
     "xxhash>=4.1.0",
-    "pyyaml>=6.0.4",
+    "pyyaml>=6.0.5",
     "pyturso==0.8.4",
 ]
 
@@ -39,7 +39,7 @@ dev = [
     "httpx2==2.18.1",  # Starlette TestClient
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "basedpyright==1.40.2",
 ]
 
@@ -83,7 +83,7 @@ pythonPlatform = "Linux"
 
 [dependency-groups]
 dev = [
-    "types-pyyaml>=6.0.12.20261206",
+    "types-pyyaml>=6.0.12.20261220",
 ]
 
 [tool.coverage.run]

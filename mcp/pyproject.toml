@@ -6,7 +6,7 @@ requires-python = ">=3.14"
 
 dependencies = [
     # MCP server framework.
-    "fastmcp==4.2.9",
+    "fastmcp==4.2.10",
     # HTTP client — this server is a client of the backend's REST API, not a
     # direct consumer of its ORM/service layer (see notes/plan.md PART J).
     "httpx==0.29.0",
@@ -19,7 +19,7 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "basedpyright==1.40.2",
     "pytest-cov==7.1.0",
 ]

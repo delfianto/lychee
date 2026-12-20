@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 ARG PYTHON_IMAGE=python:3.15-slim-trixie
-ARG NODE_IMAGE=node:26-trixie-slim
-ARG BUN_IMAGE=oven/bun:1.4.5
-ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.15
+ARG NODE_IMAGE=node:26.15.1-trixie-slim
+ARG BUN_IMAGE=oven/bun:1.5.0
+ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.14.0
 
 FROM ${BUN_IMAGE} AS bun
 FROM ${UV_IMAGE} AS uv
