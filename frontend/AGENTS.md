@@ -25,7 +25,7 @@ Vue 3 SPA for lychee, a self-hosted manga/comic/ebook media server. See the
 - **Lint/format:** Oxlint and Oxfmt through Vite+ (`bun run lint`, `bun run
   fmt`). `bun run check` checks formatting, lints, then runs the native Vue type-check. Generated
   API types and the MSW worker are excluded from formatting.
-- **TypeScript** uses native TypeScript 7.1.2 with the Vue content mapper (alpha.14). Check
+- **TypeScript** uses native TypeScript 7.1.2 with the Vue content mapper (alpha.15). Check
   both Vue templates and scripts. OpenAPI code generation keeps its own pinned
   TypeScript 5.9 toolchain under `tools/openapi/` for the legacy compiler API.
   Vite+'s standalone type-check is disabled because it cannot resolve SFC props;
