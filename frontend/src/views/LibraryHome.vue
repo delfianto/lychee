@@ -484,8 +484,7 @@ onUnmounted(() => {
             <h2 class="text-lg font-semibold">
               <RouterLink v-if="shelf.href" :to="shelf.href" class="link link-hover">{{
                 shelf.title
-              }}</RouterLink
-              ><template v-else>{{ shelf.title }}</template>
+              }}</RouterLink><template v-else>{{ shelf.title }}</template>
             </h2>
             <span
               v-if="shelf.state.loading && !shelf.state.items.length && !shelf.state.updates.length"

@@ -144,8 +144,7 @@ async function confirmDeleteList(): Promise<void> {
             <template v-else
               ><span class="badge badge-ghost badge-sm mr-2">{{
                 mediaKindLabel[metadata?.kind ?? "manga"]
-              }}</span
-              >{{ works.length }} works</template
+              }}</span>{{ works.length }} works</template
             >
           </p>
         </div>
